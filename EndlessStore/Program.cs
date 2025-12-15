@@ -45,7 +45,12 @@ builder.Services.AddSingleton<IProducer<string, string>>(sp =>
     return new ProducerBuilder<string, string>(config).Build();
 });
 
-builder.Services.AddScoped<EndlessStore.Inventory.Core.Application.Services.IKafkaService, EndlessStore.Inventory.Infrastructure.Kafka.KafkaService>();
+builder.Services.AddScoped<
+    EndlessStore.Inventory.Core.Application.Services.IKafkaProducerService,
+    EndlessStore.Inventory.Infrastructure.Kafka.KafkaProducerService>();
+
+builder.Services.AddHostedService<
+    EndlessStore.Inventory.Infrastructure.Kafka.BackgroundWorkers.KafkaConsumerService>();
 
 var app = builder.Build();
 

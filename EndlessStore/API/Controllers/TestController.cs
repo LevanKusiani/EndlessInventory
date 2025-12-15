@@ -8,9 +8,9 @@ namespace EndlessStore.Inventory.API.Controllers
     [ApiController]
     public class TestController : ControllerBase
     {
-        private readonly IKafkaService _kafkaService;
+        private readonly IKafkaProducerService _kafkaService;
 
-        public TestController(IKafkaService kafkaService)
+        public TestController(IKafkaProducerService kafkaService)
         {
             _kafkaService = kafkaService;
         }

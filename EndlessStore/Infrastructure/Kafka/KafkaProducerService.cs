@@ -3,12 +3,12 @@ using EndlessStore.Inventory.Core.Application.Services;
 
 namespace EndlessStore.Inventory.Infrastructure.Kafka
 {
-    public class KafkaService : IKafkaService
+    public class KafkaProducerService : IKafkaProducerService
     {
         private readonly IProducer<string, string> _producer;
-        private readonly ILogger<KafkaService> _logger;
+        private readonly ILogger<KafkaProducerService> _logger;
 
-        public KafkaService(IProducer<string, string> producer, ILogger<KafkaService> logger)
+        public KafkaProducerService(IProducer<string, string> producer, ILogger<KafkaProducerService> logger)
         {
             _producer = producer;
             _logger = logger;
